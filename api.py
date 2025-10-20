@@ -8,7 +8,8 @@ from backend import send_msg, stream_chunks
 from typing import Optional
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
-    
+import json
+
 app = FastAPI()
 
 
@@ -28,7 +29,7 @@ if os.path.exists(static_dir) and os.path.isdir(static_dir):
 
 class user(BaseModel):
     msg: str
-    model: str = "openai/gpt-oss-20b"
+    model: str = requests.models
     system: Optional[str] = None
     stream: bool = False
 

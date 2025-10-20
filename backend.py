@@ -8,7 +8,7 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-def send_msg(msg, model="openai/gpt-oss-20b", system=None):
+def send_msg(msg, model=requests.models, system=None):
     if not GROQ_API_KEY:
         return "Error: GROQ_API_KEY not set"
     header = {
@@ -38,7 +38,7 @@ def send_msg(msg, model="openai/gpt-oss-20b", system=None):
     except (ValueError, KeyError, IndexError) as e:
         return f"Error parsing model response: {e}. Raw: {response.text}"
 
-def stream_chunks(msg, model="openai/gpt-oss-20b", system=None):
+def stream_chunks(msg, model=requests.models, system=None):
     """Generator yielding content pieces."""
     header = {
         "Authorization": f"Bearer {GROQ_API_KEY}",
